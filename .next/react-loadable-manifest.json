@@ -1,0 +1,37 @@
+{
+  "app\\participants\\[id]\\page.tsx -> jspdf": {
+    "id": 97501,
+    "files": [
+      "static/chunks/2f0b94e8.1d70be5d3abc34a1.js",
+      "static/chunks/164f4fb6.0f8a3e51e49b840f.js",
+      "static/chunks/49.7d5f7d9d6126074e.js"
+    ]
+  },
+  "app\\reports\\page.tsx -> jspdf": {
+    "id": 97501,
+    "files": [
+      "static/chunks/2f0b94e8.1d70be5d3abc34a1.js",
+      "static/chunks/164f4fb6.0f8a3e51e49b840f.js",
+      "static/chunks/49.7d5f7d9d6126074e.js"
+    ]
+  },
+  "node_modules\\jspdf\\dist\\jspdf.es.min.js -> canvg": {
+    "id": 82865,
+    "files": [
+      "static/chunks/bc98253f.168adef1b0cc8d7a.js",
+      "static/chunks/124.4d4ac501c92f5494.js"
+    ]
+  },
+  "node_modules\\jspdf\\dist\\jspdf.es.min.js -> dompurify": {
+    "id": 1581,
+    "files": [
+      "static/chunks/581.bda7fceb91e5b152.js"
+    ]
+  },
+  "node_modules\\jspdf\\dist\\jspdf.es.min.js -> html2canvas": {
+    "id": 81173,
+    "files": [
+      "static/chunks/ad2866b8.c6c1c557ab4960e6.js"
+    ]
+  }
+}

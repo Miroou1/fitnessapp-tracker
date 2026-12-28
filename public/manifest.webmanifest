@@ -1,0 +1,13 @@
+{
+  "name": "FITRANK — Évaluation et classement de performance",
+  "short_name": "FITRANK",
+  "description": "Évaluation physique, scoring et classement. 100% local : vos données restent sur cet appareil.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
