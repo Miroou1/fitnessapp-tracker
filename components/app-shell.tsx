@@ -42,7 +42,7 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col md:flex-row">
+    <div className="min-h-screen flex flex-col md:flex-row app-noise">
       {/* Mobile top bar */}
       <header className="md:hidden sticky top-0 z-40 flex items-center justify-between bg-zinc-950/95 border-b border-zinc-800 px-4 py-3">
         <Link href="/" className="text-lg font-extrabold tracking-tight text-[#ccff00]">FITRANK</Link>

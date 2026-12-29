@@ -5,7 +5,8 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { getSessions, getParticipants, getSessionResults, getSetting, setSetting, deleteSetting, addResult } from '@/lib/db'
 import { loadExerciseConfig, loadScoring, RPE_SCALE, CONDITION_LEVELS, SAFETY_FLAGS } from '@/lib/exercises'
-import { Exercise } from '@/lib/exercises'
+import type { Exercise } from '@/lib/exercises'
+import { ExerciseVisual } from '@/components/exercise-visual'
 
 type S = { id: string; name: string; date: Date; status: string; exercises: string[] }
 type P = { id: string; name: string }
@@ -160,9 +161,10 @@ function AssessmentInner() {
             <div className="space-y-2">
               {sessionExercises.map(ex => (
                 <button key={ex.id} onClick={() => start({ sessionId: session.id, participantId, exerciseId: ex.id })}
-                  className="w-full flex items-center justify-between bg-zinc-900 border border-zinc-800 rounded-lg px-4 py-4 text-left hover:border-[#ccff00] transition">
-                  <span className="font-medium">{ex.name}</span>
-                  <span className="text-xs text-zinc-500">{ex.unit}{ex.durationSec ? ` · ${ex.durationSec}s` : ''}</span>
+                  className="w-full grid grid-cols-[96px_1fr_auto] items-center gap-4 bg-zinc-900/70 border border-zinc-800 rounded-2xl p-2 text-left hover:border-[#ccff00] transition group">
+                  <ExerciseVisual exercise={ex} compact />
+                  <span><span className="block font-bold group-hover:text-[#ccff00] transition-colors">{ex.name}</span><span className="block text-xs text-zinc-500 mt-1">{ex.description}</span></span>
+                  <span className="text-xs text-zinc-500 pr-3">{ex.unit}{ex.durationSec ? ` · ${ex.durationSec}s` : ''}</span>
                 </button>
               ))}
             </div>
@@ -179,16 +181,19 @@ function AssessmentInner() {
       <div className="p-6 md:p-10 max-w-3xl mx-auto">
         <p className="text-zinc-500 mb-1">{sessions.find(s => s.id === active.sessionId)?.name}</p>
         <h1 className="text-3xl font-extrabold tracking-tight mb-6">{exercise.name}</h1>
-        <div className="card mb-6">
-          <p className="text-zinc-300 mb-4">{exercise.description}</p>
-          <p className="text-sm text-zinc-400 leading-relaxed">{exercise.instructions}</p>
-          <div className="flex gap-6 mt-6 pt-4 border-t border-zinc-800 text-sm">
-            <div><span className="text-zinc-500">Unité :</span> {exercise.unit}</div>
-            {exercise.durationSec && <div><span className="text-zinc-500">Durée :</span> {exercise.durationSec} s</div>}
-            {exercise.maxSeconds && <div><span className="text-zinc-500">Plafond :</span> {exercise.maxSeconds} s</div>}
+        <div className="grid md:grid-cols-[.72fr_1.28fr] gap-5 mb-6">
+          <ExerciseVisual exercise={exercise} />
+          <div className="card flex flex-col justify-center">
+            <p className="text-zinc-300 mb-4 text-lg">{exercise.description}</p>
+            <p className="text-sm text-zinc-400 leading-relaxed">{exercise.instructions}</p>
+            <div className="flex gap-6 mt-6 pt-4 border-t border-zinc-800 text-sm">
+              <div><span className="text-zinc-500">Unité :</span> {exercise.unit}</div>
+              {exercise.durationSec && <div><span className="text-zinc-500">Durée :</span> {exercise.durationSec} s</div>}
+              {exercise.maxSeconds && <div><span className="text-zinc-500">Plafond :</span> {exercise.maxSeconds} s</div>}
+            </div>
           </div>
-          <p className="text-xs text-zinc-500 mt-4">Échauffement recommandé avant l'effort. Ne forcez jamais dans la douleur — arrêtez-vous au moindre symptôme inhabituel.</p>
         </div>
+        <p className="text-xs text-zinc-500 mb-6">Échauffement recommandé avant l'effort. Ne forcez jamais dans la douleur — arrêtez-vous au moindre symptôme inhabituel.</p>
         <div className="flex gap-3">
           <button className="btn-primary flex-1 py-4 text-lg font-bold" onClick={beginTimer}>
             {exercise.kind === 'time' && exercise.lowerIsBetter ? 'Démarrer le chrono' : exercise.durationSec ? 'Démarrer le chrono' : 'Démarrer le chrono'}
@@ -206,7 +211,8 @@ function AssessmentInner() {
       <div className="p-6 md:p-10 max-w-3xl mx-auto text-center">
         <h1 className="text-xl font-semibold mb-2">{exercise.name}</h1>
         <p className="text-zinc-500 mb-6">{done ? 'Terminé — notez le résultat' : active.startedAt ? 'En cours…' : 'En pause'}</p>
-        <div className={`font-black tabular-nums mb-8 ${done ? 'text-[#ccff00]' : ''}`} style={{ fontSize: 'clamp(4rem, 18vw, 9rem)', lineHeight: 1 }}>
+        <div className="mx-auto max-w-xl mb-8"><ExerciseVisual exercise={exercise} /></div>
+        <div className="font-black tabular-nums mb-8 tracking-[-.08em]" style={{ fontSize: 'clamp(4rem, 18vw, 9rem)', lineHeight: 1, color: done ? '#ccff00' : 'white', textShadow: done ? '0 0 42px rgba(204,255,0,.25)' : '0 0 30px rgba(255,255,255,.08)' }}>
           {remaining !== null ? fmt(remaining) : fmt(elapsed)}
         </div>
         <div className="flex flex-wrap gap-3 justify-center">

@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { getSessions, addSession, updateSession, deleteSession } from '@/lib/db'
 import { DEFAULT_EXERCISES, EXERCISES_KEY, loadExerciseConfig } from '@/lib/exercises'
 import { Plus, Trash2, PlayCircle } from 'lucide-react'
+import { ExerciseVisual } from '@/components/exercise-visual'
 
 type S = { id: string; name: string; date: Date; status: 'planned' | 'in_progress' | 'completed'; exercises: string[] }
 
@@ -46,11 +47,12 @@ export default function SessionsPage() {
         <h2 className="flex items-center gap-2 text-lg font-bold mb-4"><Plus size={18} className="text-[#ccff00]" />Nouvelle session</h2>
         <input className="w-full bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2.5 text-sm mb-3" placeholder="Nom de la session (ex. Évaluation janvier)" value={name} onChange={e => setName(e.target.value)} />
         <p className="text-xs text-zinc-500 mb-2">Exercices inclus :</p>
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
           {exercises.filter(e => e.enabled).map(e => (
-            <label key={e.id} className="flex items-center gap-2 text-sm bg-zinc-900 border border-zinc-800 rounded-lg px-3 py-2 cursor-pointer">
-              <input type="checkbox" checked={picked.includes(e.id)} onChange={ev => setPicked(ev.target.checked ? [...picked, e.id] : picked.filter(x => x !== e.id))} className="accent-[#ccff00]" />
-              {e.name}
+            <label key={e.id} className={`relative overflow-hidden flex items-end min-h-24 rounded-xl border cursor-pointer transition ${picked.includes(e.id) ? 'border-[#ccff00] ring-1 ring-[#ccff00]/40' : 'border-zinc-800 hover:border-zinc-600'}`}>
+              <ExerciseVisual exercise={e} compact />
+              <span className="absolute inset-x-0 bottom-0 bg-black/70 px-2 py-1.5 text-xs font-medium">{e.name}</span>
+              <input type="checkbox" checked={picked.includes(e.id)} onChange={ev => setPicked(ev.target.checked ? [...picked, e.id] : picked.filter(x => x !== e.id))} className="absolute right-2 top-2 accent-[#ccff00]" />
             </label>
           ))}
         </div>
